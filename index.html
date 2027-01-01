@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Happy New Year 2027</title>
+<style>
+body{margin:0;background:#000;color:#fff;font-family:Arial;text-align:center;overflow:hidden}
+#open{height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center}
+button{padding:16px 32px;font-size:20px;border:0;border-radius:30px;background:gold;color:#000;font-weight:bold}
+#main{display:none;padding:25px}
+img{width:85%;max-width:350px;border-radius:20px;border:3px solid gold;box-shadow:0 0 30px gold}
+h1{color:gold;font-size:38px}
+p{font-size:19px;line-height:1.6}
+.star{position:fixed;color:gold;animation:fall 4s linear infinite}
+@keyframes fall{from{top:-20px}to{top:110vh}}
+</style>
+</head>
+<body>
+<div id="open">
+<h1>✨ A Special Surprise ✨</h1>
+<p>2027 unakkaga oru chinna moment</p>
+<button onclick="start()">Tap to Open 🎆</button>
+</div>
+
+<div id="main">
+<h1>Happy New Year 2027 🎆</h1>
+<img src="photo.jpg">
+<p>Indha varusham un sirippu,<br>un sandhosham, un kanavu ellame<br>nijam aaganum ✨</p>
+<h2>❤️ Moment 2027 ❤️</h2>
+</div>
+
+<audio id="song" src="song.mp3" loop></audio>
+
+<script>
+function start(){
+document.getElementById('open').style.display='none';
+document.getElementById('main').style.display='block';
+document.getElementById('song').play();
+for(let i=0;i<70;i++){
+let s=document.createElement('div');
+s.className='star';
+s.innerHTML='✨';
+s.style.left=Math.random()*100+'vw';
+s.style.animationDelay=Math.random()*4+'s';
+document.body.appendChild(s);
+}
+}
+</script>
+</body>
+</html>
